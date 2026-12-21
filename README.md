@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/6cff9da8-2af9-446d-a6d9-b4223695422b
 
 蒸留モードで「こんにちは、あいろぐだよ。」を再生し、続いて「かな入力」に用意した「きょうもおつかれさまでした」を読み上げます。画面右上には音声の長さ、生成時間、RTF が表示されます。
 
-<video controls playsinline preload="metadata" width="360" poster="docs/demo/ailog-stopwatch.jpg" src="docs/demo/ailog-stopwatch.mp4"></video>
+https://github.com/user-attachments/assets/b6b18b5b-6dad-4b7f-8ab1-d320a9a20725
 
 [MP4 を開く](docs/demo/ailog-stopwatch.mp4) ・ [StopWatch の導入と操作](boards/stopwatch/README.md)
 

@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/6cff9da8-2af9-446d-a6d9-b4223695422b
 
 In Distilled mode, StopWatch says “Hello, I’m ailog,” then reads “Thanks for your hard work today” from the kana input screen. The upper right shows the audio duration, generation time, and real-time factor (RTF).
 
-<video controls playsinline preload="metadata" width="360" poster="docs/demo/ailog-stopwatch.jpg" src="docs/demo/ailog-stopwatch.mp4"></video>
+https://github.com/user-attachments/assets/b6b18b5b-6dad-4b7f-8ab1-d320a9a20725
 
 [Open MP4](docs/demo/ailog-stopwatch.mp4) · [StopWatch setup and controls (Japanese)](boards/stopwatch/README.md)
 
