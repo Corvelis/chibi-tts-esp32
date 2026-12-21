@@ -46,6 +46,11 @@ jobs:
           python tests/check_pcm.py
           c++ -std=c++17 -O2 tools/test_p4_parts.cpp -o work/test_p4_parts
           work/test_p4_parts
+      - name: Check StopWatch display and build firmware
+        run: |
+          bash tests/stopwatch-ui.sh
+          pio run -d boards/stopwatch
+          test "$(wc -c < boards/stopwatch/.pio/build/chibi-stopwatch/firmware.bin)" -le 6094848
       - name: Build CoreS3
         run: |
           pio run -d boards/cores3

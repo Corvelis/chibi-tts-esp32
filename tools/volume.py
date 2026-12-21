@@ -16,7 +16,7 @@ def identify(port):
     for _ in range(10):
         port.write(b'?\n')
         for line in read_lines(port, 1):
-            if line.startswith((b'CHIBI 2 CoreS3 ', b'CHIBI 2 CoreP4X ')):
+            if line.startswith((b'CHIBI 2 CoreS3 ', b'CHIBI 2 CoreP4X ', b'CHIBI 2 StopWatch ')):
                 return line.decode('utf-8', errors='replace')
     raise TimeoutError('No chibi-tts reply. Check the port and close other serial monitors.')
 
