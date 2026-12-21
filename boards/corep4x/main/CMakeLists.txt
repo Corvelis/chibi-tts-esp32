@@ -1,0 +1,10 @@
+set(root "${CMAKE_CURRENT_LIST_DIR}/../../..")
+set(rig "${root}/examples/keshin2d")
+idf_component_register(SRCS "${rig}/stage.cpp" "${rig}/RigRenderer.cpp" "${rig}/lzma/LzmaDec.c" "main.cpp" "${root}/core/tts.cpp" "${root}/core/synth.cpp" "model.S"
+    INCLUDE_DIRS "." "${rig}" "${root}/core" "${root}/work/p4" "${root}/work" REQUIRES esp_partition spi_flash vfs esp_timer esp_driver_usb_serial_jtag m5stack__m5unified m5stack__m5gfx)
+target_compile_definitions(${COMPONENT_LIB} PRIVATE CHIBI_YOMI=1 STACKCHAN_VOICE_KESHIN2D=1 STACKCHAN_COREP4X=1)
+target_compile_options(${COMPONENT_LIB} PRIVATE -O3 -ffast-math -fno-math-errno)
+if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+    set(weights_dir "${root}/work")
+    set_source_files_properties(model.S PROPERTIES OBJECT_DEPENDS "${weights_dir}/model.lzma;${weights_dir}/stage.lzma;${weights_dir}/decoder.bin;${weights_dir}/voice.h")
+endif()

@@ -1,0 +1,24 @@
+{
+  "model.safetensors": {
+    "url": "https://huggingface.co/simulacra-inc/chibi-tts/resolve/f1d97065f3bd87586e2af41aef24e9acc8569c95/model.safetensors",
+    "sha256": "863f3fa6dce356eb328f31266a624e83976b74df57d5e5d703c78aba40eb9092"
+  },
+  "yomi.gguf": {
+    "url": "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/chibi-runtime/chibi-yomi-int4.gguf",
+    "sha256": "a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873"
+  },
+  "words.tsv": {
+    "url": "https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/words.tsv",
+    "sha256": "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e"
+  },
+  "tts.gguf": {
+    "url": "https://huggingface.co/simulacra-inc/chibi-tts/resolve/f1d97065f3bd87586e2af41aef24e9acc8569c95/chibi-runtime/chibi-tts-int8.gguf",
+    "sha256": "38b778d93e4defa6567f4ecf976be129b7e39ae456b16996d4a2fe670a248b66"
+  },
+  "ailog.safetensors": {
+    "sha256": "7ae448354b37e4b193c067889c57e62bf6b75ce23807f812aa3172693eafefaa"
+  },
+  "ailog-distill.bin": {
+    "sha256": "6a225ebebeb0f08469e3270707eacfb6dd2747bcd2cca22ee402d01f579fd20b"
+  }
+}

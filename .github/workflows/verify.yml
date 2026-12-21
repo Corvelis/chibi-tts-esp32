@@ -1,0 +1,63 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      voices:
+        description: Include the ailog release
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: ${{ fromJSON((inputs.voices || vars.VOICE_PACKS_READY == 'true') && '["base","ailog"]' || '["base"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt platformio==6.1.19 cmake ninja
+          python -m unittest discover -s tests
+      - name: Fetch and verify, then repeat offline
+        env:
+          VOICE: ${{ matrix.voice }}
+        run: |
+          args=(--voice mio)
+          if [[ "$VOICE" != base ]]; then args=(); fi
+          python tools/prepare.py "${args[@]}"
+          shasum -a 256 work/{model.bin,tts.raw,decoder.bin,yomi.bin,yomi-active.raw,stage.lzma} > work/first.sha256
+          python tools/prepare.py "${args[@]}" --offline
+          shasum -a 256 -c work/first.sha256
+      - name: Check host synthesis and model partition boundaries
+        run: |
+          bash tools/test-host.sh
+          python tests/check_pcm.py
+          c++ -std=c++17 -O2 tools/test_p4_parts.cpp -o work/test_p4_parts
+          work/test_p4_parts
+      - name: Build CoreS3
+        run: |
+          pio run -d boards/cores3
+          test "$(wc -c < boards/cores3/.pio/build/chibi-cores3/firmware.bin)" -le 16646144
+      - name: Build CoreP4X
+        run: |
+          bash tests/idf-build.sh
+          python tools/check_p4_layout.py
+      - name: Verify embedded voice and package
+        if: matrix.voice != 'base'
+        run: |
+          python tools/cores3.py check
+          python tools/pack_p4.py --out work/test.zip
+          unzip -q work/test.zip -d work/package
+          python work/package/p4_standalone.py check
