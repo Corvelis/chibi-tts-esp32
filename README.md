@@ -22,6 +22,18 @@ https://github.com/user-attachments/assets/bc457f6b-6a79-40b6-80fd-ae40350fe43a
 
 [MP4 を開く](docs/demo/ailog-modes.mp4) ・ [発話内容と再生位置](docs/demo/README.md)
 
+### Full と比べた音声の違い
+
+「あいろぐ」で同じ15文を合成し、各機種の Full と比べました。蒸留では両機種とも、声の高さのずれは平均 **1.01 半音** でした。読み・音素列・音声の長さは、全15文で Full と一致しました。
+
+| 機種・モード | 抑揚の相関 ↑ | 音高差 ↓ | 音色の差（MCD）↓ | 高域の音量差 ↓ | 有声・無声の判定差 ↓ |
+|---|---:|---:|---:|---:|---:|
+| CoreP4X・蒸留 | 0.958 | 1.01 半音 | 1.81 dB | 2.10 dB | 6.46% |
+| CoreS3・蒸留 | 0.958 | 1.01 半音 | 1.81 dB | 2.09 dB | 6.38% |
+| CoreP4X・Fast | 0.995 | 0.14 半音 | 1.29 dB | 2.12 dB | 7.65% |
+
+抑揚の相関は1に近いほど、ほかの値は0に近いほど Full に近いことを示します。聴きやすさや自然さは上の動画でお確かめください。[文ごとの結果と測定方法](docs/demo/quality.md)
+
 ## はじめに
 
 | やりたいこと | 手順 |
@@ -47,10 +59,8 @@ https://github.com/user-attachments/assets/bc457f6b-6a79-40b6-80fd-ae40350fe43a
 
 「かな入力」で文章を入力し、「話す」をタップします。「連続」では再生中に次の文を準備します。[操作と USB コマンド](examples/keshin2d/README.md)
 
-## 謝辞とライセンス
+## ライセンス
 
-逆瀬川さんの [chibi-tts](https://github.com/simulacra-inc/chibi-tts)、[chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi)、[chibi-runtime](https://github.com/simulacra-inc/chibi-runtime) をもとに、ailog が ESP32 向けに移植した非公式プロジェクトです。原型となった [tiny-voca](https://github.com/n4ze3m/tiny-voca) は Muhammed Nazeem さんの作品です。あいろぐの学習用音声は Aratako さんの [Irodori-TTS](https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF) で生成しました。
+逆瀬川さんの [chibi-tts](https://github.com/simulacra-inc/chibi-tts) を ESP32 向けに移植した非公式プロジェクトです。
 
-キャラクターの表示には、ろてじんさんの [Keshin2D](https://github.com/rotejin/Keshin2D) を使用し、動きの実装には [Keshin2D Lab](https://github.com/rotejin/Keshin2D-lab) を参考にしました。
-
-音声合成のコードは [Apache-2.0](LICENSE)、Keshin2D とキャラクター素材は [MIT](examples/keshin2d/LICENSE)、TouchSansJP は [OFL-1.1](examples/keshin2d/TouchSansJP-OFL.txt) です。再配布する場合は [帰属と変更点](NOTICE) と各素材の利用条件をご確認ください。
+音声合成のコードは [Apache-2.0](LICENSE)、Keshin2D とキャラクター素材は [MIT](examples/keshin2d/LICENSE)、TouchSansJP は [OFL-1.1](examples/keshin2d/TouchSansJP-OFL.txt) です。各作者のクレジットと変更点は [NOTICE](NOTICE) にまとめています。
