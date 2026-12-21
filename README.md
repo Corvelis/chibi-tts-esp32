@@ -2,6 +2,20 @@
 
 **CoreP4X と CoreS3 版ｽﾀｯｸﾁｬﾝが、入力した日本語をその場で読み上げます。** 読みとアクセントの推定、24 kHz の音声合成、Keshin2D の口パクまで端末内で動きます。画面からの入力と再生には PC・ネット接続・microSD が不要です。
 
+## 実機で聴く
+
+<!-- inline-boards -->
+[![左の CoreS3 と右の CoreP4X が順番に挨拶します。選択すると音声付きの動画が開きます](docs/demo/ailog-boards.gif)](docs/demo/ailog-boards.mp4)
+<!-- /inline-boards -->
+
+[▶ 2台の発話を聴く（39秒）](docs/demo/ailog-boards.mp4)　左が CoreS3、右が CoreP4X です。例文、入力済みの文章、3文連続の順で再生します。
+
+<!-- inline-modes -->
+[![CoreP4X で蒸留と Full の生成時間を比較。選択すると音声付きの動画が開きます](docs/demo/ailog-modes.gif)](docs/demo/ailog-modes.mp4)
+<!-- /inline-modes -->
+
+[▶ 蒸留と Full を聴き比べる（24秒）](docs/demo/ailog-modes.mp4)　同じ声と文章で、発話までの待ち時間と抑揚を比べられます。[発話内容と再生位置](docs/demo/README.md)
+
 ## はじめに
 
 | やりたいこと | 手順 |

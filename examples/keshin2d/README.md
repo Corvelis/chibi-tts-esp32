@@ -31,4 +31,4 @@ python tools/volume.py --port PORT 35
 
 `PORT` を一覧の対象ポートに置き換えます。最後の数値を省くと音量だけを確認できます。CoreS3 で設定後の応答が遅れる場合は `VOL` で確認します。このツールは自動で読み戻します。
 
-[Keshin2D とキャラクターのライセンス](LICENSE)
+[デモ動画](../../docs/demo/README.md) ・ [Keshin2D とキャラクターのライセンス](LICENSE)
