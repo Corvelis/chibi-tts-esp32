@@ -10,7 +10,7 @@
 
 左が CoreS3、右が CoreP4X です。例文、入力済みの文章、3文連続の順で再生します。
 
-<video controls src="https://github.com/user-attachments/assets/6cff9da8-2af9-446d-a6d9-b4223695422b"></video>
+https://github.com/user-attachments/assets/6cff9da8-2af9-446d-a6d9-b4223695422b
 
 [MP4 を開く](docs/demo/ailog-boards.mp4)
 
@@ -18,7 +18,7 @@
 
 前半は蒸留、約9秒からは Full です。同じ声と文章で、発話までの待ち時間と抑揚を比べられます。
 
-<video controls src="https://github.com/user-attachments/assets/bc457f6b-6a79-40b6-80fd-ae40350fe43a"></video>
+https://github.com/user-attachments/assets/bc457f6b-6a79-40b6-80fd-ae40350fe43a
 
 [MP4 を開く](docs/demo/ailog-modes.mp4) ・ [発話内容と再生位置](docs/demo/README.md)
 
