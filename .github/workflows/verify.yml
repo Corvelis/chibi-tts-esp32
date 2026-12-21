@@ -63,6 +63,7 @@ jobs:
         if: matrix.voice != 'base'
         run: |
           python tools/cores3.py check
+          python tools/stopwatch.py check
           python tools/pack_p4.py --out work/test.zip
           unzip -q work/test.zip -d work/package
           python work/package/p4_standalone.py check
