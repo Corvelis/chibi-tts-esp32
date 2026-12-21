@@ -1,0 +1,6 @@
+-r requirements.txt
+torchaudio==2.11.0
+scipy
+onnx
+onnxruntime
+onnx2torch
