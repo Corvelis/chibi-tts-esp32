@@ -1,5 +1,6 @@
 """M5Stack StopWatch. Check a build, plan offline, install, update or undo a write."""
 import argparse
+import errno
 from hashlib import md5, sha256
 import json
 import os
@@ -132,51 +133,63 @@ def hardware(args, files):
     import esptool
     check(esptool.__version__ == '5.2.0', 'Install esptool==5.2.0')
     check(not args.backup.exists(), 'Choose a new private backup directory')
-    with esptool.detect_chip(args.port, connect_attempts=3) as dev:
-        check(dev.CHIP_NAME == 'ESP32-S3' and not dev.secure_download_mode,
-              'Requires a StopWatch with ESP32-S3')
-        check(not dev.get_secure_boot_enabled() and not dev.get_flash_encryption_enabled(),
-              'Protected device')
-        mac = bytes(dev.read_mac())
-        check(len(mac) == 6 and any(mac), 'Unknown device')
-        identity = digest(mac)
-        esp = esptool.run_stub(dev)
-        writing = False
-        try:
-            esp.change_baud(2000000)
-            esptool.attach_flash(esp)
-            check(esptool.detect_flash_size(esp) == '16MB', 'Requires 16 MiB flash')
-            esp.flash_set_parameters(SIZE)
-            raw = read_device(esp)
-            if args.action == 'restore':
-                target, ranges = reversal(args.original, raw, identity)
-            else:
-                target, ranges = project(raw, files, args.action)
-            changes = describe(raw, target, ranges)
-            if not changes:
-                print('Already identical.')
-                return
-            save(args.backup, raw, identity, target, args.action, ranges)
-            verify(esp, raw)
-            print(f'Confirm StopWatch on {args.port}, fingerprint {identity[:12]}.')
-            print('Writing these ranges replaces existing applications and data.')
-            token = args.action.upper()+'-'+digest(target)[:10]
-            check(sys.stdin.isatty() and input('Type '+token+' to write: ').strip() == token, 'Cancelled')
-            verify(esp, raw)
-            writing = True
-            for start, end in changes:
-                for a in range(start, end, 1 << 20):
-                    b = min(end, a+(1 << 20))
-                    if target[a:b] != raw[a:b]:
-                        esptool.write_flash(esp, [(a, target[a:b])], compress=True, no_progress=True)
-            verify(esp, target)
+    verified = False
+    try:
+        with esptool.detect_chip(args.port, connect_attempts=3) as dev:
+            check(dev.CHIP_NAME == 'ESP32-S3' and not dev.secure_download_mode,
+                  'Requires a StopWatch with ESP32-S3')
+            check(not dev.get_secure_boot_enabled() and not dev.get_flash_encryption_enabled(),
+                  'Protected device')
+            mac = bytes(dev.read_mac())
+            check(len(mac) == 6 and any(mac), 'Unknown device')
+            identity = digest(mac)
+            esp = esptool.run_stub(dev)
             writing = False
-            print('Verified all 16 MiB:', digest(target))
-        finally:
-            if not writing:
-                esp.watchdog_reset()
-            else:
-                print('Write incomplete. Keep the backup and do not erase the device.', file=sys.stderr)
+            try:
+                esp.change_baud(2000000)
+                esptool.attach_flash(esp)
+                check(esptool.detect_flash_size(esp) == '16MB', 'Requires 16 MiB flash')
+                esp.flash_set_parameters(SIZE)
+                raw = read_device(esp)
+                if args.action == 'restore':
+                    target, ranges = reversal(args.original, raw, identity)
+                else:
+                    target, ranges = project(raw, files, args.action)
+                changes = describe(raw, target, ranges)
+                if not changes:
+                    print('Already identical.')
+                    return
+                save(args.backup, raw, identity, target, args.action, ranges)
+                verify(esp, raw)
+                print(f'Confirm StopWatch on {args.port}, fingerprint {identity[:12]}.')
+                print('Writing these ranges replaces existing applications and data.')
+                token = args.action.upper()+'-'+digest(target)[:10]
+                check(sys.stdin.isatty() and input('Type '+token+' to write: ').strip() == token, 'Cancelled')
+                verify(esp, raw)
+                writing = True
+                for start, end in changes:
+                    for a in range(start, end, 1 << 20):
+                        b = min(end, a+(1 << 20))
+                        if target[a:b] != raw[a:b]:
+                            esptool.write_flash(esp, [(a, target[a:b])], compress=True, no_progress=True)
+                verify(esp, target)
+                writing = False
+                print('Verified all 16 MiB:', digest(target), flush=True)
+                verified = True
+            finally:
+                if not writing:
+                    esp.watchdog_reset()
+                else:
+                    print('Write incomplete. Keep the backup and do not erase the device.', file=sys.stderr)
+    except OSError as exc:
+        # The USB device can disappear during watchdog_reset or port close.
+        # EDEVERR is macOS errno 83. Numeric values differ across platforms.
+        disconnected = {errno.ENODEV, errno.ENXIO, errno.EIO, getattr(errno, 'EDEVERR', -1)}
+        if not verified or exc.errno not in disconnected:
+            raise
+        print(f'Warning: Flash verified. USB disconnected during reset or close ({exc}). '
+              'Check the screen or reconnect USB to confirm startup before retrying.',
+              file=sys.stderr)
 
 
 def main():

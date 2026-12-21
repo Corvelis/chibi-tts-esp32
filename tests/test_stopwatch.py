@@ -1,11 +1,15 @@
 """Exercise the flash planner without USB, board identifiers or firmware dumps."""
+from contextlib import redirect_stderr, redirect_stdout
+import errno
 from hashlib import md5
+from io import StringIO
 from pathlib import Path
 import struct
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
 import stopwatch as sw
@@ -67,6 +71,56 @@ class StopWatchTests(unittest.TestCase):
         files = dict(self.files)
         files[sw.Y0] += b'overflow'
         self.assertRaises(ValueError,sw.project,self.raw,files,'install')
+
+    def run_flash(self, *, reset=None, close=None, write=None, verify=None, confirm=True):
+        # Exercise the real control flow with no dependency on a USB driver.
+        tool = MagicMock(__version__='5.2.0')
+        session = tool.detect_chip.return_value
+        session.__exit__.side_effect = close
+        dev = session.__enter__.return_value
+        dev.CHIP_NAME = 'ESP32-S3'
+        dev.secure_download_mode = False
+        dev.get_secure_boot_enabled.return_value = False
+        dev.get_flash_encryption_enabled.return_value = False
+        dev.read_mac.return_value = bytes(range(6))
+        tool.detect_flash_size.return_value = '16MB'
+        tool.run_stub.return_value.watchdog_reset.side_effect = reset
+        tool.write_flash.side_effect = write
+        stdout, stderr = StringIO(), StringIO()
+        with TemporaryDirectory() as temp:
+            args = SimpleNamespace(port='test', backup=Path(temp)/'backup', action='install')
+            with (patch.dict(sys.modules, {'esptool': tool}),
+                  patch.object(sw, 'read_device', return_value=self.raw),
+                  patch.object(sw, 'save'),
+                  patch.object(sw, 'verify', side_effect=[None, None, verify]),
+                  patch.object(sys.stdin, 'isatty', return_value=True),
+                  patch('builtins.input', return_value='INSTALL-'+sw.digest(self.installed)[:10]
+                        if confirm else ''),
+                  redirect_stdout(stdout), redirect_stderr(stderr)):
+                sw.hardware(args, self.files)
+        return stdout.getvalue(), stderr.getvalue()
+
+    def test_verified_reset_and_close_disconnect(self):
+        with patch.object(errno, 'EDEVERR', 83, create=True):
+            for phase in ('reset', 'close'):
+                with self.subTest(phase=phase):
+                    out, err = self.run_flash(**{phase: OSError(83, 'Device error')})
+                    self.assertIn('Verified all 16 MiB', out)
+                    self.assertIn('USB disconnected', err)
+                    self.assertIn('confirm startup', err)
+        _, err = self.run_flash()
+        self.assertEqual(err, '')
+
+    def test_early_disconnect_and_unrelated_errors_still_fail(self):
+        for phase in ('write', 'verify'):
+            with self.subTest(phase=phase), self.assertRaises(OSError):
+                self.run_flash(**{phase: OSError(errno.EIO, 'Device error')})
+        with self.assertRaisesRegex(ValueError, 'Flash mismatch'):
+            self.run_flash(verify=ValueError('Flash mismatch'))
+        with self.assertRaises(OSError):
+            self.run_flash(reset=OSError(errno.EACCES, 'Permission denied'))
+        with self.assertRaises(OSError):
+            self.run_flash(confirm=False, close=OSError(errno.ENODEV, 'No device'))
 
     def test_read_protocol(self):
         class Stub:
