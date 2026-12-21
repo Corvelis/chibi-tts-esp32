@@ -1,11 +1,12 @@
-"""Rebuild the timing tables from two sets of on-device USB measurements."""
+"""Rebuild the timing tables from three sets of on-device USB measurements."""
 import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 VOICES = {'ailog': 'あいろぐ'}
 MODES = {'DISTILL': '蒸留', 'FAST': 'Fast', 'FULL': 'Full'}
-BOARDS = {'CoreP4X': ROOT.parent / 'corep4x/results.csv', 'CoreS3': ROOT / 'cores3.csv'}
+BOARDS = {'CoreP4X': ROOT.parent / 'corep4x/results.csv', 'CoreS3': ROOT / 'cores3.csv',
+          'StopWatch': ROOT / 'stopwatch.csv'}
 
 
 def load(path):
@@ -38,11 +39,11 @@ def summarize(data, texts, voice, mode):
 
 def tables():
     measurements = {board: load(path) for board, path in BOARDS.items()}
-    p4, s3 = measurements.values()
+    p4 = measurements['CoreP4X']
     texts = list(dict.fromkeys(key[2] for key in p4))
-    if len(texts) != 14 or len(p4) != 70 or p4.keys() != s3.keys():
+    if len(texts) != 14 or len(p4) != 70 or any(p4.keys() != rows.keys() for rows in measurements.values()):
         raise ValueError('Expected 14 matching texts and 70 measurements on each board')
-    primary = ['| 話者 | モード | CoreP4X RTF | CoreS3 RTF | 合成速度比¹ |',
+    primary = ['| 話者 | モード | CoreP4X RTF | CoreS3 RTF | StopWatch RTF |',
                '|---|---|---:|---:|---:|']
     details = ['| 話者 | モード | 機種 | 音声秒 | 処理秒 | 読み秒 | 合成秒 | RTF < 0.1 の文数 |',
                '|---|---|---|---:|---:|---:|---:|---:|']
@@ -54,9 +55,7 @@ def tables():
                 rtfs.append(rtf)
                 details.append(f'| {label} | {name} | {board} | {seconds:.3f} | {elapsed:.3f} | '
                                f'{reading:.3f} | {synth:.3f} | {below}/14 |')
-            a, b = rtfs
-            primary.append(f'| {label} | {name} | {a:.4f} | {b:.4f} | {b/a:.2f}倍 |')
-    primary.append('\n¹ 同じ長さの音声を生成する場合の CoreP4X の速度を CoreS3 基準で示します。CoreS3 の RTF を CoreP4X の RTF で割りました。')
+            primary.append(f'| {label} | {name} | ' + ' | '.join(f'{value:.4f}' for value in rtfs) + ' |')
     return '\n'.join(primary) + '\n\n## 読み推定と音声合成の内訳\n\n' + '\n'.join(details)
 
 

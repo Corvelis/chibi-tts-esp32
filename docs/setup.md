@@ -4,7 +4,7 @@
 
 ## 1. モデルの準備
 
-初回はインターネット接続が必要です。次のコマンドで、[話者モデル「あいろぐ」と蒸留デコーダー](https://huggingface.co/AILogDev/chibi-tts-ailog)、chibi-yomi、英単語辞書を取得し、両機種用に変換します。
+初回はインターネット接続が必要です。次のコマンドで、[話者モデル「あいろぐ」と蒸留デコーダー](https://huggingface.co/AILogDev/chibi-tts-ailog)、chibi-yomi、英単語辞書を取得し、3機種用に変換します。
 
 ```sh
 python3 -m venv .venv
@@ -15,7 +15,7 @@ python tools/prepare.py
 
 [話者モデルと蒸留デコーダー](../tools/voices.json) は `models/ailog`、[読みモデルと辞書](../tools/models.json) は `.cache` に保存します。ファイルごとに SHA-256 を照合します。2回目以降は取得済みのファイルを使います。`python tools/prepare.py --offline` で通信せずに再変換できます。
 
-端末に入れる場合は [CoreP4X](../boards/corep4x/README.md) または [CoreS3 版ｽﾀｯｸﾁｬﾝ](../boards/cores3/README.md) に進みます。
+端末に入れる場合は [CoreP4X](../boards/corep4x/README.md)、[CoreS3 版ｽﾀｯｸﾁｬﾝ](../boards/cores3/README.md)、[StopWatch](../boards/stopwatch/README.md) のいずれかに進みます。
 
 ## 2. PC で声を聴く（任意）
 
