@@ -4,17 +4,23 @@
 
 ## 実機で聴く
 
-<!-- inline-boards -->
-[![左の CoreS3 と右の CoreP4X が順番に挨拶します。選択すると音声付きの動画が開きます](docs/demo/ailog-boards.gif)](docs/demo/ailog-boards.mp4)
-<!-- /inline-boards -->
+再生ボタンを押し、プレーヤーのスピーカーアイコンでミュートを解除してください。
 
-[▶ 2台の発話を聴く（39秒）](docs/demo/ailog-boards.mp4)　左が CoreS3、右が CoreP4X です。例文、入力済みの文章、3文連続の順で再生します。
+### CoreS3 と CoreP4X の発話を聴き比べる（39秒）
 
-<!-- inline-modes -->
-[![CoreP4X で蒸留と Full の生成時間を比較。選択すると音声付きの動画が開きます](docs/demo/ailog-modes.gif)](docs/demo/ailog-modes.mp4)
-<!-- /inline-modes -->
+左が CoreS3、右が CoreP4X です。例文、入力済みの文章、3文連続の順で再生します。
 
-[▶ 蒸留と Full を聴き比べる（24秒）](docs/demo/ailog-modes.mp4)　同じ声と文章で、発話までの待ち時間と抑揚を比べられます。[発話内容と再生位置](docs/demo/README.md)
+<video controls src="https://github.com/user-attachments/assets/6cff9da8-2af9-446d-a6d9-b4223695422b"></video>
+
+[MP4 を開く](docs/demo/ailog-boards.mp4)
+
+### CoreP4X の蒸留と Full を聴き比べる（24秒）
+
+前半は蒸留、約9秒からは Full です。同じ声と文章で、発話までの待ち時間と抑揚を比べられます。
+
+<video controls src="https://github.com/user-attachments/assets/bc457f6b-6a79-40b6-80fd-ae40350fe43a"></video>
+
+[MP4 を開く](docs/demo/ailog-modes.mp4) ・ [発話内容と再生位置](docs/demo/README.md)
 
 ## はじめに
 
