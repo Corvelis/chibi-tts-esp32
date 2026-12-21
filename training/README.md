@@ -45,6 +45,8 @@ bash tools/test-host.sh
 3. `pitch.cpp` が主デコーダーの予測と Full の差を半音単位で求めます。`train_pitch.py` が前後の文脈を使う補正器を学習します。一般文24ブロックと挨拶5ブロックを混ぜ、7,800ステップから一般文の検証誤差＋0.23×挨拶の検証誤差で選びます。
 4. 主デコーダー328,512バイトに補正器46,592バイトを連結した375,104バイトが `student.bin` です。教師の SHA-256 と入力のハッシュは `run.json`、採用ステップは `decoder-step.txt` と `pitch-step.txt` に残ります。`--student` は手元で学習した重み専用で、配布モデルのハッシュ確認を省略します。教師と同じ話者を指定してください。学習結果は PC で試せます。端末用には `python tools/prepare.py` で配布版に戻してください。
 
+配布モデルの作成例は[話者モデル「あいろぐ」の学習方法](ailog.md)をご覧ください。上の手順で試せるのは蒸留までです。元の教師音声を使った追加調整は含みません。
+
 ## 公式 mio で波形調整を試す（任意）
 
 波形を使って話者の音色を調整できます。通常の推論や主デコーダーの学習には不要です。[上流ソース](https://github.com/simulacra-inc/chibi-tts/tree/862e58717ac5bc9373e6dd9b2f7b6172d6d095bf) と依存パッケージ、[教師の config.json](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/config.json)、CAM++ の `3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx` を各配布元の条件に従い別途用意します。Python 3.11 以上を推奨します。以下の例では上流ソースを `models/chibi-tts`、教師設定を `models/official`、ONNX ファイルを `models` に置きます。
@@ -60,10 +62,6 @@ python tools/prepare.py  # あいろぐに戻す
 ```
 
 `--smoke --refine` では追加2ステップを試します。本学習では `refine.py` が教師と生徒の同じ位置で波形を合成し、係数損失＋1.5×CAM++ コサイン距離＋0.45×log-mel 絶対誤差で主デコーダーを更新します。補正器は追加調整前の主デコーダーに対して学習します。スクリプトは150ステップの結果を採用し、350ステップの重みも保存します。
-
-## あいろぐの違い
-
-[あいろぐの学習記録](ailog.md) に独自音声の準備と蒸留後の調整を記載しました。話者モデルを読み込んだ後に基本手順を使えます。元の教師音声に合わせる追加調整は含みません。
 
 ## 評価
 
