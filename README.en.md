@@ -4,7 +4,7 @@
 
 **Give a CoreP4X or a CoreS3-based Stack-chan a Japanese voice.** The device predicts how to read Japanese text and where to place pitch accents, synthesizes speech at 24 kHz, and animates the character’s mouth with Keshin2D. Once set up, you can type and play speech on the device without a computer, network connection, or microSD card.
 
-The default voice is [あいろぐ (ailog)](https://huggingface.co/AILogDev/chibi-tts-ailog), a fine-tuned chibi-tts model.
+We fine-tuned chibi-tts to create the default [voice](https://huggingface.co/AILogDev/chibi-tts-ailog).
 
 ## Demos
 

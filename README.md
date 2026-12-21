@@ -4,7 +4,7 @@
 
 **CoreP4X と CoreS3 版ｽﾀｯｸﾁｬﾝが、入力した日本語をその場で読み上げます。** 読みとアクセントの推定、24 kHz の音声合成、Keshin2D の口パクまで端末内で動きます。画面からの入力と再生には PC・ネット接続・microSD が不要です。
 
-デフォルトの話者モデルには、chibi-tts を追加学習した「[あいろぐ](https://huggingface.co/AILogDev/chibi-tts-ailog)」を使用しています。
+デフォルトの[声](https://huggingface.co/AILogDev/chibi-tts-ailog)は、chibi-tts を追加学習して作成しました。
 
 ## 動作デモ
 
