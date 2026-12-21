@@ -2,6 +2,8 @@
 
 丸い画面の例文をタップすると、キャラクターが口を動かしながら話します。日本語の読み推定と 24 kHz の音声合成を本体で行います。導入後は PC、ネット接続、microSD がなくても使えます。
 
+https://github.com/user-attachments/assets/b6b18b5b-6dad-4b7f-8ab1-d320a9a20725
+
 [例文とかな入力の音声を聴く（10秒）](../../docs/demo/ailog-stopwatch.mp4)
 
 ## 書き込み前に
